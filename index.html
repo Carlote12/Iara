@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microbots365</title>
+
+    <style>
+        /* =======================================================
+           PALETA DE COLORES
+           ======================================================= */
+        :root {
+            --bg-color: #faf8f2;         /* Fondo crema */
+            --card-bg: #ffffff;          /* Fondo blanco */
+            --text-main: #2b2623;        /* Texto principal */
+            --text-light: #918981;       /* Texto secundario */
+            --accent-orange: #d9822b;    /* Naranja cálido */
+            --accent-yellow: #f3b712;    /* Amarillo dorado */
+            --border-light: #ede8dc;     /* Línea divisora */
+            --code-bg: #2b2623;          /* Fondo oscuro para código */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* --- ENCABEZADO E IMAGEN PRINCIPAL --- */
+        .hero-img {
+            width: 100%;
+            height: 550px;
+            border-radius: 16px;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .tags {
+            display: flex;
+            gap: 10px;
+            margin: 25px 0 10px 0;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background-color: var(--accent-yellow);
+            color: #111;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin: 10px 0;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .author-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        /* --- SECCIONES Y DIVISIONES --- */
+        section {
+            margin-bottom: 35px;
+        }
+
+        .section-label {
+            color: var(--accent-orange);
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid var(--border-light);
+            margin: 40px 0;
+        }
+
+        /* --- TABLA DE MATERIALES --- */
+        .materials-table {
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 12px;
+            border-collapse: collapse;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+        }
+
+        .materials-table th, .materials-table td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .materials-table th {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-weight: 700;
+            background-color: #f5f2e9;
+            text-transform: uppercase;
+        }
+
+        /* --- GALERÍA / EVIDENCIA --- */
+        .evidence-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            align-items: center;
+        }
+
+        .evidence-img {
+            width: 100%;
+            height: 280px;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Foto de Tizi un poco más grande (280px de alto) */
+        .evidence-img-fit {
+            width: 100%;
+            height: 280px;
+            border-radius: 12px;
+            object-fit: contain;
+            background-color: #f5f2e9;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        /* --- INSTRUCTIVO PASO A PASO --- */
+        .step-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            gap: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+            align-items: flex-start;
+        }
+
+        .step-number {
+            background-color: var(--accent-orange);
+            color: white;
+            min-width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex-grow: 1;
+        }
+
+        .step-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin: 0 0 5px 0;
+        }
+
+        .step-desc {
+            margin: 0;
+            color: var(--text-light);
+        }
+
+        /* --- CÓDIGO Y ALERTAS --- */
+        .code-block {
+            background-color: var(--code-bg);
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 12px;
+            overflow-x: auto;
+            font-family: 'Fira Code', 'Courier New', Courier, monospace;
+            font-size: 0.88rem;
+            line-height: 1.5;
+        }
+
+        .alert-box {
+            background-color: #fbf5e6;
+            border-left: 5px solid var(--accent-yellow);
+            color: var(--text-main);
+            padding: 18px 20px;
+            border-radius: 4px 12px 12px 4px;
+            margin-bottom: 20px;
+        }
+
+        .todo-box {
+            background-color: #fdf6ee;
+            border: 2px dashed var(--accent-orange);
+            border-radius: 12px;
+            padding: 20px;
+            color: var(--text-main);
+        }
+
+        .todo-title {
+            color: var(--accent-orange);
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 10px;
+        }
+
+        /* --- VIDEO CONTAINER --- */
+        .video-container {
+            width: 100%;
+            background-color: #000;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: center;
+        }
+
+        .video-container video {
+            width: 100%;
+            max-height: 500px;
+            height: auto;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <img src="Iarafoto3.jpeg" alt="Robot" class="hero-img">
+
+    <div class="tags">
+        <span class="tag">R-01</span>
+        <span class="tag">Robotica</span>
+    </div>
+
+    <h1>Microbots365</h1>
+    <p class="subtitle">Robot creado por Iara del Club Steam</p>
+    <div class="author-info">
+        <span>•</span>
+        <span>Club STEAM Villa Carlos Paz</span>
+        <span>•</span>
+        <span>2026</span>
+    </div>
+
+    <hr>
+
+    <section>
+        <div class="section-label">01 · LA IDEA</div>
+        <h2 style="margin-bottom: 5px;">¿Que problemas resuelve tu proyecto?</h2>
+        <p>El problema que resuelve este proyecto es por ejemplo poder vigilar la casa por adentro mediante este bot, que se le puede agregar componentes para que sea mas complejo y mas completo. Lo que me dio ganas de hacerlo fue  venir al club por diversion, porque me gusta la robótica y porque me permite juntarme con personas que le gusta lo mismo que a mi. Estas razones fueron mi mayor motivación para realizar este proyecto, y aunque llevo tiempo terminarlo valió la pena porque aquí en el club nos ayudan a poder hacer estos proyectos con ayuda de las personas del club.
+</p>
+    </section>
+
+    <hr>
+
+    <section>
+        <div class="section-label">02 ·FUNCIONAMIENTO</div>
+        <h2>¿Cómo funciona el Robot?</h2>
+        <p>2- Este robot funciona de la siguiente manera: 
+Para controlar el bot lo conectamos a la aplicación hecha con APP INVENTOR, al conectarlo lo vamos a poder controlar a los motores porque el ESP32 que es el microcontrolador en este caso, es el que tiene el código ARDUINO IDE. En ese código, están definidos los pines de los motores conectados al PUENTE H, que es el regulador de voltaje para los motores. Con el ESP32, podemos controlar los movimientos del robot por su conexión BLUETOOH. De esta manera, lo controlam</p>
+    </section>
+
+    <hr>
+
+    <section>
+        <div class="section-label">03 · COMPONENTES Y MATERIALES</div>
+        <h2>¿Qué usaste para construirlo?</h2>
+        
+        <table class="materials-table">
+            <thead>
+                <tr>
+                    <th>COMPONENTE</th>
+                    <th>CANT.</th>
+                    <th>FUNCIÓN EN EL SISTEMA</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Placa ESP32</td>
+                    <td>1</td>
+                    <td>Es el cerebro del robot encargado de controlarlo.</td>
+                </tr>
+                <tr>
+                    <td>Puente H</td>
+                    <td>1</td>
+                    <td>Controla la potencia para manejar el sentido y la intensidad de los motores.</td>
+                </tr>
+                <tr>
+                    <td>Motorreductores con ruedas</td>
+                    <td>2</td>
+                    <td>Ruedas del Robot.</td>
+                </tr>
+                <tr>
+                    <td>Rueda delantera</td>
+                    <td>1</td>
+                    <td>Punto de apoyo omnidireccional para mantener estabilidad y libre giro.</td>
+                </tr>
+                <tr>
+                    <td>Chasis de plástico</td>
+                    <td>1</td>
+                    <td>Base estructural para fijar baterías, placas y elementos mecánicos.</td>
+                </tr>
+                <tr>
+                    <td>Baterías de vape modificados</td>
+                    <td>2</td>
+                    <td>Fuente de alimentación.</td>
+                </tr>
+                <tr>
+                    <td>Protoboard</td>
+                    <td>1</td>
+                    <td>Placa para conectar componentes electrónicos y armar circuitos de prueba sin soldadura.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <hr>
+
+    <section>
+        <div class="section-label">04 · Galería</div>
+        <p>Mas abajo, se podrán ver videos, imágenes, capturas del robot, él código Arduino ide y el código Qr que hay que escanear para ver el video donde se mencionan mas detalles acerca de este proyecto.</p>
+        <div class="evidence-grid">
+            <img src="Iarafoto1.jpeg" alt="bot.jpeg" class="evidence-img">
+            <img src="Iarafoto2.jpeg" alt="foto.jpeg" class="evidence-img-fit">
+            <img src="Iarafoto3.jpeg" alt="bot.jpeg" class="evidence-img">
+            <img src="Iarafoto4.jpeg" alt="foto.jpeg" class="evidence-img-fit">
+        </div>
+    </section>
+
+    <hr>
+
+    <section>
+        <div class="section-label">05 · GUÍA DE CONSTRUCCIÓN</div>
+        <h2>Cómo replicarlo, paso a paso</h2>
+        
+        <div class="step-card">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <div class="step-title">Conseguí los materiales y organice la estructura del bot:</div>
+                <p class="step-desc">
+Para el primer paso, conseguí los materiales necesarios para poder armarlo y ensamblarlo. Luego, fui estructurando los componentes para poder colocarlo en la base del bot. Después, fui viendo donde conectar los pines de cada componente.</p>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <div class="step-title"> Conexiones:</div>
+Conecte los motores al puente h, conecte el ESP32, el interruptor y las powerbanks, y el display de 4 dígitos, al hacerlo lo coloque sobre la base del bot para que quede fijo. Y ahora, sigue el código.</p>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <div class="step-title">Código ARDUINO IDE:</div>
+                <p class="step-desc">
+Ahora, abrimos el ARDUINO IDE, y configuramos el ESP32. Seleccionamos el puerto (COM) correcto y cargamos el código que tenemos, que es el que permite la comunicación entre el ESP32 y el PUENTE H.</p>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">4</div>
+            <div class="step-content">
+                <div class="step-title"> Control del bot:</div>
+                <p class="step-desc">Cuando encendemos el bot mediante el interruptor, el ESP32 se va a comunicar con la aplicación, mediante el cual vamos a controlar el robot. Lo vamos a controlar usando la aplicación, como el controlador, y en el monitor en serie vamos a poder ver los comandos que se envían mediante el JOYSTICK de la APP.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <section>
+        <div class="section-label">06 · RETOS Y APRENDIZAJES</div>
+        <h2>Desafíos superados</h2>
+        <div class="alert-box">
+   Los desafíos que me trajo este proyecto fue que tuve que utilizar nuevos componentes y realizar conexiones que no sabia, por lo que se tuvo que investigar para saber como conectarlo, mejorar habilidades como: soldar y aprender a utilizar la pistola de pegamento. Lo que aprendí en esta experiencia, fue: utilizar la impresora 3d, a manejar las emociones, a trabajar en equipo y a ser creativos.
+
+
+    </section>
+
+    <hr>
+
+    <section>
+        <div class="section-label">08 · HOJA DE RUTA (ROADMAP)</div>
+        <h2>Próximas Mejoras</h2>
+        <div class="todo-box">
+         Las posibles mejoras pueden ser: agregarle una cámara, sensor ultrasónico, leds, y tal vez algún otro componente, para que tenga nuevas funciones y características.<br>
+        </div>
+    </section>
+
+    <hr>
+
+    <section>
+        <div class="section-label">09 · CRÉDITOS</div>
+        <p>A las personas que les quiero agradecer son: son a las personas del club STEAM, que me ayudaron a lograr terminar este proyecto, en especial, a Chiara Catalini que se reunió conmigo para ayudarme a lograr terminarlo.</p>
+    </section>
+
+    <hr>
+
+    <section>
+        <div class="section-label">10 · VIDEO</div>
+        
+        <div class="video-container">
+            <video controls>
+                <source src="" type="video/mp4">
+                Tu navegador no soporta el reproductor de video.
+            </video>
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>
+
+<!--Listo-->
